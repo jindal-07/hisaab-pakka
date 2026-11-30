@@ -71,4 +71,3 @@ Data: Docker volume `hisaab-data` (db.json + audio files). Nothing leaves the se
 - Browser speech recognition quality varies by browser. Firefox and some in-app browsers don't support it, so use Chrome or the typed fallback.
 - The diary is the worker's own record, meant for helpline mediation. It is not automatically legal proof.
 - Single-user prototype: there is no login yet.
-# hisaab-pakka
