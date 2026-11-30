@@ -1,0 +1,29 @@
+Build a mobile-first web app (PWA) called "Hisaab Pakka": a voice-first wage diary for Indian daily-wage workers. Every main action is done by speaking; buttons are only a backup.
+
+Your users and their languages: Construction workers, loaders, painters, farm hands and domestic workers, many migrants from UP and Bihar working in Delhi-NCR. Low or no literacy, cheap Android phones, noisy sites. They speak Hindi with regional accents (Bhojpuri, Awadhi, Haryanvi) and mix in English words like "site", "advance", "payment", "overtime". Default language is hi-IN. All spoken replies are in simple Hindi; screen text is in large Devanagari with icons and big numbers.
+
+Screens: Home has one big mic button "Bolo" (40% of the screen), today's entry card, and a large "Baaki: ₹X" total. One tap starts listening; it auto-stops after 1.5 seconds of silence.
+
+The voice flow, step by step:
+1. First launch: app says "Namaste! Apna naam boliye." User: "Ramesh." App: "Ramesh ji, kis shahar mein kaam karte hain?" User: "Delhi." Saves name and state (used for minimum wage). No typing.
+2. Daily log: user taps Bolo and says "Aaj Sharma thekedar ki site pe kaam kiya, Sector 62, aath ghante, saat sau tay hua, do sau advance mila." App extracts employer=Sharma, site=Sector 62, date=today, hours=8, agreed_rate=700, advance=200. It understands aaj/kal/parson, Hindi number words (sau, dhai sau, saade, hazaar), digits and English numbers.
+3. Read-back: app speaks "Sharma ji, Sector 62, aath ghante, saat sau tay, do sau advance. Sahi hai?" and shows the same as a card. "Haan / sahi / theek hai" saves. "Nahi" leads to "Kya galat hai — naam, paisa ya ghante?" The user says "paisa saade saat sau tha"; only that field updates, then it reads back again.
+4. Missing info: if employer or agreed rate is missing, ask only for that ("Kitna tay hua tha?").
+5. Save: store transcript, audio clip, timestamp, optional GPS (permission asked once by voice), and hash = SHA-256(previous hash + entry). App says "Likh liya. Sharma ji pe ab ₹2,300 baaki hai."
+6. Payment: "Sharma ji ne aaj paanch sau diye" records a payment and speaks the new balance.
+7. Questions: "Kitna baaki hai?" gives the balance per employer. "Is hafte kitna kamaya?" gives the weekly total. "Sharma ji ke yahan kitne din kaam kiya?" gives a count.
+8. Minimum wage: compare the daily rate (normalised to 8 hours) with a bundled JSON of state unskilled minimum wages. If lower: "Dhyan dijiye: Delhi mein kam se kam ₹710 roz milna chahiye, aapko ₹500 mil raha hai."
+9. Case: "Sharma ji ka case banao" generates a claim sheet (worker, employer, site, each day with date, time, hours, rate, paid and hash, total due, minimum-wage gap). It reads a summary aloud, then asks "WhatsApp pe bhejein?" (opens share) and "Helpline ko call karein?" (tel link).
+
+What the product says or shows back: every spoken reply is at most two short sentences, also shown as large text. Amounts are spoken in Hindi words ("do hazaar teen sau") and shown as digits. The card uses icons: person for employer, clock for hours, coin for money.
+
+Noise, accents, mixed languages and misheard input:
+- Noise: show a live volume meter. If audio is too quiet or recognition confidence is below 0.6, say "Awaaz saaf nahi aayi, phone muh ke paas rakh kar phir boliye." After two failures, switch to guided mode, one short question at a time: "Kiske yahan?", "Kitne ghante?", "Kitna tay?", "Kitna mila?".
+- Accents and dialect: the parser uses synonym lists. tay/fix/baat hui = agreed; mila/diya/payment = paid; advance/peshgi/udhaar = advance; thekedar/malik/seth/contractor = employer; "dihadi" = one day of 8 hours.
+- Mixed languages: accept Hinglish in Roman or Devanagari and normalise both before parsing.
+- Misheard numbers: if the rate is over ₹3,000 a day or hours are over 16, ask "Saat sau ya saat hazaar?" Nothing is saved without read-back confirmation.
+- Similar names: fuzzy-match against existing employers ("Sharma ji wale hi hain na?").
+- Unrelated speech: "Samjha nahi. Aaj ka kaam bataiye, ya poochiye 'kitna baaki hai'."
+- The user can tap the mic to interrupt the app while it is speaking.
+
+Tech: Node.js + Express, SQLite, plain HTML/JS frontend, docker-compose.yml at repo root, port 3000. Must run with no API keys: browser Web Speech API (hi-IN) for listening, speechSynthesis for speaking, and a rule-based parser. If SARVAM_API_KEY is set, use Sarvam speech-to-text; if ANTHROPIC_API_KEY is set, use an LLM for parsing with the rule-based parser as fallback. Otherwise show a "key not set" badge. Seed one demo worker with 10 entries. Include .env.example with placeholders.

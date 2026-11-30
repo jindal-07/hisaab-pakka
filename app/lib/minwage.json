@@ -1,0 +1,15 @@
+{
+  "_note": "Daily minimum wage for unskilled workers, in rupees. Only verified values are listed. Add a state by copying its latest labour-department notification.",
+  "states": {
+    "Delhi": { "unskilled": 710, "hi": "दिल्ली", "source": "Delhi Government minimum wage advisory, April 2025 (unskilled)" }
+  },
+  "cities": {
+    "delhi": "Delhi", "dilli": "Delhi", "दिल्ली": "Delhi", "new delhi": "Delhi", "नई दिल्ली": "Delhi",
+    "noida": "Uttar Pradesh", "नोएडा": "Uttar Pradesh", "ghaziabad": "Uttar Pradesh", "गाजियाबाद": "Uttar Pradesh", "lucknow": "Uttar Pradesh", "लखनऊ": "Uttar Pradesh",
+    "gurgaon": "Haryana", "gurugram": "Haryana", "गुड़गांव": "Haryana", "गुडगांव": "Haryana", "गुरुग्राम": "Haryana", "faridabad": "Haryana", "फरीदाबाद": "Haryana",
+    "mumbai": "Maharashtra", "मुंबई": "Maharashtra", "pune": "Maharashtra", "पुणे": "Maharashtra",
+    "bangalore": "Karnataka", "bengaluru": "Karnataka", "बेंगलुरु": "Karnataka", "बैंगलोर": "Karnataka",
+    "jaipur": "Rajasthan", "जयपुर": "Rajasthan", "patna": "Bihar", "पटना": "Bihar", "kolkata": "West Bengal", "कोलकाता": "West Bengal",
+    "chennai": "Tamil Nadu", "चेन्नई": "Tamil Nadu", "hyderabad": "Telangana", "हैदराबाद": "Telangana", "ahmedabad": "Gujarat", "अहमदाबाद": "Gujarat"
+  }
+}

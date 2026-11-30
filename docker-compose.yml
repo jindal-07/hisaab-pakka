@@ -1,0 +1,20 @@
+services:
+  hisaab-pakka:
+    build: ./app
+    container_name: hisaab-pakka
+    ports:
+      - "3000:3000"
+    environment:
+      # All optional. The app runs fully without any keys (browser speech + rule-based parser).
+      - PORT=3000
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - ANTHROPIC_MODEL=${ANTHROPIC_MODEL:-claude-opus-5-5}
+      - SARVAM_API_KEY=${SARVAM_API_KEY:-}
+      - SARVAM_STT_MODEL=${SARVAM_STT_MODEL:-saarika:v2.5}
+      - HELPLINE_NUMBER=${HELPLINE_NUMBER:-18008339020}
+    volumes:
+      - hisaab-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  hisaab-data:

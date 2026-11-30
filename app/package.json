@@ -1,0 +1,20 @@
+{
+  "name": "hisaab-pakka",
+  "version": "1.0.0",
+  "description": "Voice-first wage diary for Indian daily-wage workers",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/parser.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "express": "^4.22.3",
+    "zod": "^4.6.7"
+  }
+}

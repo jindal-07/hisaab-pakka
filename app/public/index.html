@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#9a3412">
+  <title>हिसाब पक्का · Hisaab Pakka</title>
+  <meta name="description" content="Voice-first wage diary for daily-wage workers. Speak your day, keep proof of your wages.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="/icon.svg" alt="" width="40" height="40">
+      <div>
+        <h1>हिसाब पक्का</h1>
+        <p class="tag">बोलो, और मज़दूरी का सबूत बनाओ</p>
+      </div>
+    </div>
+    <div class="who" id="who">—</div>
+  </header>
+
+  <div class="badges" id="badges" aria-live="polite"></div>
+  <div class="warn" id="noSpeech" hidden>
+    इस ब्राउज़र में आवाज़ पहचान (speech recognition) नहीं है। कृपया <b>Google Chrome</b> इस्तेमाल करें — या नीचे “लिखकर बताएं” से आज़माएं।
+  </div>
+
+  <main>
+    <section class="balance" id="balance">
+      <div class="label">कुल बाकी</div>
+      <div class="amount" id="totalDue">₹0</div>
+      <div class="sub" id="totalSub"></div>
+    </section>
+
+    <section class="talk">
+      <div class="convo" id="convo" aria-live="polite"></div>
+      <div class="live" id="live"></div>
+      <div class="meter" id="meter" aria-hidden="true"><div id="meterFill"></div></div>
+
+      <button class="mic" id="mic" aria-label="बोलो — टैप करके बोलिए">
+        <svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
+        <span id="micLabel">बोलो</span>
+      </button>
+      <p class="hint" id="hint">टैप करके बोलिए, जैसे: <q>आज शर्मा जी की साइट पे 8 घंटे काम किया, 700 तय हुआ, 200 एडवांस मिला</q></p>
+
+      <div class="card pending" id="pending" hidden>
+        <div class="pending-title">क्या यह सही है?</div>
+        <div class="fields" id="pendingFields"></div>
+        <div class="row">
+          <button class="btn yes" id="btnYes">✔ हाँ, सही है</button>
+          <button class="btn no" id="btnNo">✖ नहीं</button>
+        </div>
+      </div>
+
+      <div class="card casecard" id="caseCard" hidden>
+        <div class="pending-title" id="caseTitle">केस शीट तैयार</div>
+        <div id="caseSummary"></div>
+        <div class="row wrap">
+          <a class="btn" id="caseOpen" target="_blank" rel="noopener">📄 केस शीट / PDF</a>
+          <a class="btn wa" id="caseWa" target="_blank" rel="noopener">WhatsApp पर भेजें</a>
+          <a class="btn call" id="caseCall">📞 हेल्पलाइन</a>
+        </div>
+      </div>
+
+      <details class="typebox" id="typebox">
+        <summary>⌨️ लिखकर बताएं (बिना माइक के आज़माने के लिए)</summary>
+        <form id="typeForm" autocomplete="off">
+          <input id="typeInput" type="text" placeholder="जैसे: kal Gupta ji ke yahan kaam kiya 600 tay hua 300 mila" aria-label="लिखकर बताएं">
+          <button class="btn" type="submit">भेजें</button>
+        </form>
+        <div class="chips" id="chips"></div>
+      </details>
+    </section>
+
+    <section>
+      <h2>ठेकेदार के हिसाब से</h2>
+      <div class="employers" id="employers"></div>
+    </section>
+
+    <section>
+      <h2>डायरी <small>(हर एंट्री आवाज़ और समय के साथ)</small></h2>
+      <ul class="entries" id="entries"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <div id="chain" class="chain"></div>
+    <div class="row wrap">
+      <button class="btn ghost" id="btnNewUser">नया उपयोगकर्ता (आवाज़ से शुरू करें)</button>
+      <button class="btn ghost" id="btnReset">डेमो रीसेट</button>
+    </div>
+    <p class="fine">Chrome में सबसे अच्छा चलता है · डेटा आपके सर्वर पर ही रहता है · India Labourline: <a href="tel:18008339020">1800 833 9020</a></p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
